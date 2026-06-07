@@ -1,0 +1,19 @@
+{
+  "name": "sleep-debt-pwa",
+  "version": "1.0.0",
+  "description": "Zero-build offline PWA for sleep debt tracking and recovery planning.",
+  "main": "sleep.js",
+  "scripts": {
+    "test": "node --test tests/smoke.test.js"
+  },
+  "keywords": [
+    "sleep",
+    "pwa",
+    "offline",
+    "health",
+    "productivity"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {}
+}

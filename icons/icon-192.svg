@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" role="img" aria-label="Sleep Debt PWA icon">
+  <rect width="192" height="192" rx="36" fill="#0f766e"/>
+  <path d="M132 109c-31 0-56-25-56-56 0-8 2-16 5-23-23 7-40 29-40 54 0 31 25 56 56 56 25 0 47-17 54-40-7 3-14 9-19 9Z" fill="#ccfbf1"/>
+  <path d="M54 148h84" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+  <path d="M120 42h26l-26 30h26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

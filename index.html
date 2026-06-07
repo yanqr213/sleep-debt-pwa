@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f766e">
+    <meta name="description" content="Offline PWA for sleep debt tracking and recovery planning.">
+    <title>Sleep Debt PWA</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Offline health productivity tool</p>
+        <h1>Sleep Debt PWA</h1>
+      </div>
+      <div class="header-actions">
+        <button id="install-button" type="button" hidden>Install</button>
+        <button id="print-button" type="button">Print</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="input-panel" aria-labelledby="log-title">
+        <h2 id="log-title">Daily Sleep Log</h2>
+        <form id="entry-form">
+          <input id="entry-id" type="hidden">
+          <div class="field-grid">
+            <label>
+              Date
+              <input id="date" type="date" required>
+            </label>
+            <label>
+              Bedtime
+              <input id="sleep-time" type="time" required>
+            </label>
+            <label>
+              Wake time
+              <input id="wake-time" type="time" required>
+            </label>
+            <label>
+              Target hours
+              <input id="target-sleep" type="number" min="4" max="12" step="0.25" required>
+            </label>
+          </div>
+          <label class="range-label">
+            Adjust target
+            <input id="target-range" type="range" min="4" max="12" step="0.25">
+          </label>
+          <fieldset class="habit-grid">
+            <legend>Evening factors</legend>
+            <label><input id="caffeine" type="checkbox"> Caffeine late in day</label>
+            <label><input id="late-exercise" type="checkbox"> Late intense exercise</label>
+            <label><input id="late-screen" type="checkbox"> Late screen time</label>
+          </fieldset>
+          <label>
+            Notes
+            <textarea id="notes" rows="3" maxlength="240" placeholder="Optional context"></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit">Save Entry</button>
+            <button type="button" id="clear-button" class="secondary">Clear Local Data</button>
+          </div>
+          <p id="status" role="status">Saved locally in this browser.</p>
+        </form>
+      </section>
+
+      <section class="summary-panel" aria-labelledby="summary-title">
+        <h2 id="summary-title">Current Picture</h2>
+        <div class="metric-grid">
+          <article>
+            <span>Days</span>
+            <strong id="days-logged">0</strong>
+          </article>
+          <article>
+            <span>7-day average</span>
+            <strong id="avg-sleep">0m</strong>
+          </article>
+          <article>
+            <span>Sleep debt</span>
+            <strong id="sleep-debt">0m</strong>
+          </article>
+          <article>
+            <span>Recovery days</span>
+            <strong id="recovery-days">0</strong>
+          </article>
+        </div>
+        <p id="today-detail" class="detail-line"></p>
+        <div id="trend-chart" class="trend-chart" aria-label="Recent sleep duration chart"></div>
+      </section>
+
+      <section class="plan-panel" aria-labelledby="plan-title">
+        <h2 id="plan-title">Recovery Plan</h2>
+        <ul id="plan-list" class="plan-list"></ul>
+        <p class="disclaimer">This tool is for self-tracking and productivity planning only. It does not diagnose, treat, or replace advice from a qualified medical professional.</p>
+      </section>
+
+      <section class="data-panel" aria-labelledby="data-title">
+        <div class="panel-title-row">
+          <h2 id="data-title">Entries</h2>
+          <div class="data-actions">
+            <button id="export-json" type="button">JSON</button>
+            <button id="export-csv" type="button">CSV</button>
+            <label class="file-button">
+              Import JSON
+              <input id="import-file" type="file" accept="application/json,.json">
+            </label>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Sleep</th>
+                <th>Duration</th>
+                <th>Target</th>
+                <th>Daily debt</th>
+                <th>Rolling</th>
+                <th>Factors</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="entries-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="week-panel" aria-labelledby="week-title">
+        <h2 id="week-title">Weekly Report</h2>
+        <ul id="week-list" class="week-list"></ul>
+      </section>
+    </main>
+
+    <section class="print-report" aria-hidden="true">
+      <h1>Sleep Debt Report</h1>
+      <p id="print-date"></p>
+      <p id="print-summary"></p>
+      <h2>Plan</h2>
+      <ul id="print-plan"></ul>
+      <p>Non-medical self-tracking report.</p>
+    </section>
+
+    <script src="./sleep.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
